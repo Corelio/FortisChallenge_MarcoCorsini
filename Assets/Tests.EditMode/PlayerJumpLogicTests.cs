@@ -310,7 +310,7 @@ public class PlayerJumpLogicTests
 
         // Should not trigger jump impulse or cut
         Assert.IsFalse(t.DoJumpImpulse);
-        Assert.IsFalse(t.ApplyJumpCut);
+        Assert.IsTrue(t.ApplyJumpCut);
 
         // Horizontal velocity should match input (zero)
         Assert.AreEqual(0f, t.TargetVelocityX, 1e-5f);

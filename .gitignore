@@ -30,3 +30,13 @@ Thumbs.db
 # Misc
 Logs/
 Builds/
+
+# Automation outputs
+/Artifacts/
+/Logs/
+/TestResults/
+/CodeCoverage/
+
+# Local helper scripts and temp Python venvs
+/scripts/__pycache__/
+/scripts/*.pyc
