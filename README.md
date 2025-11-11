@@ -110,6 +110,49 @@ When built with the `DEMO_BUILD` define, an orange cat icon appears in the corne
 
 ---
 
+# Fortis Prompt
+
+A 2D platformer tutorial project used for testing, learning, and automation experiments.
+
+---
+
+## 🧪 Headless Test Runner (EditMode)
+
+This project now includes a **headless test runner** built with Unity’s **Test Runner API**.
+It allows running **EditMode tests** locally or in a CI/CD environment — no Unity Editor required.
+
+### 💡 Purpose
+
+For this example, the headless runner *simulates the CI/CD pipeline locally*.
+It validates that all EditMode tests pass and produces machine-readable logs and summaries.
+
+### 🧰 How to Run
+
+```powershell
+# From the project root
+& "C:\Program Files\Unity\Hub\Editor\6000.2.8f1\Editor\Unity.exe" `
+  -batchmode -nographics `
+  -projectPath "$PWD" `
+  -executeMethod RunEditModeTests.Run `
+  -logFile ".\Artifacts\Logs\editmode.log" `
+  -quit
+```
+
+### 📂 Output
+
+```
+Artifacts/
+  Logs/editmode.log                 # Full Unity log
+  TestResults/editmode-results.json # Summary (totals)
+  TestResults/editmode-tests.ndjson # One line per test (with stack traces)
+  TestResults/editmode-results.xml  # Full NUnit XML (for CI)
+```
+
+This lets you **verify test stability locally exactly as CI would** — before pushing any code.
+
+
+---
+
 ## 🎯 Notes & Reflections
 - Being back in Unity felt great — I forgot how much I love debugging physics at 2 AM 😅
 - I’ve focused entirely on Fortis — my goal is to *earn a spot here*, not just finish a test.
